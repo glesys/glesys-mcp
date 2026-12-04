@@ -26,7 +26,7 @@ export function registerDatabaseTools(server: McpServer, glesys: Glesys): void {
     "database_listplans",
     {
       description:
-        "List available database plans: valid combinations of plankey, engine, engineversion and datacenterkey with pricing. Call this before database_create.",
+        "List available database plans with their CPU, memory and storage.",
       annotations: READ,
     },
     () => run(glesys.database.listPlans()),
@@ -46,15 +46,13 @@ export function registerDatabaseTools(server: McpServer, glesys: Glesys): void {
     "database_create",
     {
       description:
-        "Create a managed database instance. Use plankey from database_listplans and engine/engineversion from database_list_engines. Unless the user has already specified them, fetch both first and ask the user to pick engine, version, plan and datacenter, preferably as a multiple-choice question if your environment supports one. Billing starts immediately. Access is closed until an allowlist is set, and logical databases and users are added with database_create_database and database_create_user.",
+        "Create a managed database instance. Use plankey from database_listplans and engine/engineversion from database_list_engines. Unless the user has already specified them, fetch both first and ask the user to pick engine, version, plan and datacenter, preferably as a multiple-choice question if your environment supports one. Billing starts immediately; check the price with database_estimated_cost first. Access is closed until an allowlist is set, and logical databases and users are added with database_create_database and database_create_user.",
       inputSchema: {
         name: z.string().describe("Name of the database instance"),
         plankey: z.string().describe("Plan key from database_listplans"),
         engine: z.enum(["mysql", "postgresql"]).describe("Database engine"),
         engineversion: z.string().describe("Engine version from database_list_engines"),
-        datacenterkey: z
-          .string()
-          .describe("Datacenter key from database_listplans, e.g. dc-fbg1, dc-sto1 or dc-oul1"),
+        datacenterkey: z.string().describe("Datacenter key: dc-fbg1, dc-sto1 or dc-oul1"),
         allowlist: z
           .array(z.string())
           .optional()
