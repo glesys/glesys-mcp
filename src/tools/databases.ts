@@ -64,6 +64,36 @@ export function registerDatabaseTools(server: McpServer, glesys: Glesys): void {
   );
 
   server.registerTool(
+    "database_restore",
+    {
+      description:
+        "Restore a managed database instance to a point in time. Creates a new instance from the backups of the source; the source is left untouched. The source needs point-in-time recovery: pitr.restorewindow in database_details must not be null. The new instance keeps the source's engine and version and gets its logical databases, users (same passwords) and permissions as of the target time, but its allowlist starts empty; set one with database_update_allowlist. Costs money: billing starts immediately; check the price with database_estimated_cost first.",
+      inputSchema: {
+        sourceid: z.string().describe("ID of the instance to restore from, e.g. db-abc123"),
+        name: z.string().min(3).describe("Name of the new database instance"),
+        targettime: z
+          .string()
+          .optional()
+          .describe(
+            "Time to restore to, YYYY-MM-DDTHH:MM:SS with a +HH:MM offset or Z, e.g. 2026-12-01T14:30:00+01:00, within pitr.restorewindow from database_details. Omit to restore to the latest possible time",
+          ),
+        plankey: z
+          .string()
+          .optional()
+          .describe(
+            "Plan key from database_listplans with at least the source plan's storage; defaults to the source's plan",
+          ),
+        datacenterkey: z
+          .enum(["dc-fbg1", "dc-sto1", "dc-oul1"])
+          .optional()
+          .describe("Datacenter key; defaults to the source's datacenter"),
+      },
+      annotations: WRITE,
+    },
+    (args) => run(glesys.database.restore(args)),
+  );
+
+  server.registerTool(
     "database_delete",
     {
       description:

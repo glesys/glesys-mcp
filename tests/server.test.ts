@@ -19,7 +19,7 @@ describe("buildServer", () => {
       const client = await connectedClient(glesys);
       const { tools } = await client.listTools();
 
-      expect(tools.length).toBe(147);
+      expect(tools.length).toBe(148);
       expect(tools.every((tool) => tool.annotations?.destructiveHint !== true)).toBe(true);
       expect(client.getInstructions()).toContain("GLESYS_ENABLE_DESTRUCTIVE");
     } finally {
@@ -30,7 +30,7 @@ describe("buildServer", () => {
   it("registers every tool with a description and annotations", async () => {
     const tools = await listAllTools();
 
-    expect(tools.length).toBe(178);
+    expect(tools.length).toBe(179);
 
     for (const tool of tools) {
       expect(tool.description, tool.name).toBeTruthy();
@@ -131,6 +131,7 @@ describe("buildServer", () => {
       emailalias: "sales@example.com",
       goto: ["info@example.com"],
       databaseid: "db-abc123",
+      sourceid: "db-abc123",
       userid: "user-1",
       permissions: [],
       backupid: "backup-1",

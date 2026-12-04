@@ -153,7 +153,7 @@ Every tool has MCP annotations (`readOnlyHint`/`destructiveHint`) so your client
 | `filestorage_*` | list_volumes, volume_details, list_plans, create_volume, edit_volume, resource_usage, delete_volume |
 | `blockstorage_*` | list_volumes, volume_details, list_tiers, estimated_cost, create_volume, edit_volume, resize_volume, attach_volume, detach_volume, delete_volume |
 | `archive_*` | list, details, allowedarguments, create, resize, changepassword, changedescription, delete |
-| `database_*` | list, details, listplans, list_engines, create, delete, connection_details, update_allowlist, estimated_cost, create/delete_database, create/delete_user, reset_user_password, set_user_permissions |
+| `database_*` | list, details, listplans, list_engines, create, restore, delete, connection_details, update_allowlist, estimated_cost, create/delete_database, create/delete_user, reset_user_password, set_user_permissions |
 | `vpn_*` | list_users, create_user, edit_user, delete_user |
 | `colocationrack_*` | list |
 | `remotehands_*` | list, create, cancel |
