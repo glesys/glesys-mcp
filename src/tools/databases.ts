@@ -52,7 +52,7 @@ export function registerDatabaseTools(server: McpServer, glesys: Glesys): void {
         plankey: z.string().describe("Plan key from database_listplans"),
         engine: z.enum(["mysql", "postgresql"]).describe("Database engine"),
         engineversion: z.string().describe("Engine version from database_list_engines"),
-        datacenterkey: z.string().describe("Datacenter key: dc-fbg1, dc-sto1 or dc-oul1"),
+        datacenterkey: z.enum(["dc-fbg1", "dc-sto1", "dc-oul1"]).describe("Datacenter key"),
         allowlist: z
           .array(z.string())
           .optional()
