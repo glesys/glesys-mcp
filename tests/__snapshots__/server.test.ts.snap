@@ -31,6 +31,7 @@ exports[`buildServer > calls every tool without error against a fake client 1`] 
   "database_details": "/database/details",
   "database_estimated_cost": "/database/estimatedcost",
   "database_list": "/database/list",
+  "database_list_engines": "/database/listengines",
   "database_listplans": "/database/listplans",
   "database_reset_user_password": "/database/resetuserpassword",
   "database_set_user_permissions": "/database/setuserpermissions",
