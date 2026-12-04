@@ -92,6 +92,19 @@ export function registerRemoteHandsTools(server: McpServer, glesys: Glesys): voi
   );
 
   server.registerTool(
+    "remotehands_download_attachment",
+    {
+      description:
+        "Get a short-lived URL to download an attachment on a remote hands request. Files still being scanned for malware, or that were blocked, can't be downloaded.",
+      inputSchema: {
+        attachmentid: z.string().describe("Attachment ID from remotehands_details or remotehands_add_attachment"),
+      },
+      annotations: READ,
+    },
+    (args) => run(glesys.remoteHands.downloadAttachment(args)),
+  );
+
+  server.registerTool(
     "remotehands_cancel",
     {
       description: "Cancel a remote hands request that has not been executed yet.",

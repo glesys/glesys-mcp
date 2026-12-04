@@ -19,7 +19,7 @@ describe("buildServer", () => {
       const client = await connectedClient(glesys);
       const { tools } = await client.listTools();
 
-      expect(tools.length).toBe(150);
+      expect(tools.length).toBe(151);
       expect(tools.every((tool) => tool.annotations?.destructiveHint !== true)).toBe(true);
       expect(client.getInstructions()).toContain("GLESYS_ENABLE_DESTRUCTIVE");
     } finally {
@@ -30,7 +30,7 @@ describe("buildServer", () => {
   it("registers every tool with a description and annotations", async () => {
     const tools = await listAllTools();
 
-    expect(tools.length).toBe(181);
+    expect(tools.length).toBe(182);
 
     for (const tool of tools) {
       expect(tool.description, tool.name).toBeTruthy();
@@ -146,6 +146,7 @@ describe("buildServer", () => {
       instructions: "Reboot the server in rack A1",
       executionoption: "asap",
       key: "rh12345",
+      attachmentid: "att-1",
       filename: "rack-a1.png",
       contenttype: "image/png",
       sizeinbytes: 2048,
