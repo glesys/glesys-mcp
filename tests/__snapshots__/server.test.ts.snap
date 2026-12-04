@@ -141,6 +141,7 @@ exports[`buildServer > calls every tool without error against a fake client 1`] 
   "remotehands_cancel": "/remotehands/cancel",
   "remotehands_create": "/remotehands/create",
   "remotehands_details": "/remotehands/details",
+  "remotehands_download_attachment": "/remotehands/downloadattachment",
   "remotehands_list": "/remotehands/list",
   "server_allowedarguments": "/server/allowedarguments",
   "server_backup": "/server/backup",
