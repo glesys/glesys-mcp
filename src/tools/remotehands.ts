@@ -13,6 +13,18 @@ export function registerRemoteHandsTools(server: McpServer, glesys: Glesys): voi
   );
 
   server.registerTool(
+    "remotehands_details",
+    {
+      description: "Get details about a remote hands request, including its attachments.",
+      inputSchema: {
+        key: z.string().describe("Key of the remote hands request, from remotehands_list"),
+      },
+      annotations: READ,
+    },
+    (args) => run(glesys.remoteHands.details(args)),
+  );
+
+  server.registerTool(
     "remotehands_create",
     {
       description:
