@@ -139,6 +139,7 @@ exports[`buildServer > calls every tool without error against a fake client 1`] 
   "privatenetwork_list_segments": "/privatenetwork/listsegments",
   "remotehands_cancel": "/remotehands/cancel",
   "remotehands_create": "/remotehands/create",
+  "remotehands_details": "/remotehands/details",
   "remotehands_list": "/remotehands/list",
   "server_allowedarguments": "/server/allowedarguments",
   "server_backup": "/server/backup",
