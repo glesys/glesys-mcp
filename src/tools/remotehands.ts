@@ -58,6 +58,40 @@ export function registerRemoteHandsTools(server: McpServer, glesys: Glesys): voi
   );
 
   server.registerTool(
+    "remotehands_add_attachment",
+    {
+      description:
+        "Add a file to a pending or in-progress remote hands request, up to 10 per request. "
+        + "The response has an uploadurl: PUT the file to it with contenttype as its Content-Type "
+        + "and a Content-Length of exactly sizeinbytes, before uploadurlexpiresat (15 minutes). The file is scanned for malware before it can be downloaded.",
+      inputSchema: {
+        key: z.string().describe("Key of the remote hands request, from remotehands_list"),
+        filename: z
+          .string()
+          .min(1)
+          .max(255)
+          .describe("Name of the file, without slashes, backslashes, control characters or invisible formatting characters"),
+        contenttype: z
+          .enum([
+            "image/png",
+            "image/jpeg",
+            "application/pdf",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          ])
+          .describe("MIME type of the file: PNG, JPEG, PDF or XLSX"),
+        sizeinbytes: z
+          .number()
+          .int()
+          .min(1)
+          .max(10485760)
+          .describe("Exact size of the file in bytes, at most 10 MiB"),
+      },
+      annotations: WRITE,
+    },
+    (args) => run(glesys.remoteHands.addAttachment(args)),
+  );
+
+  server.registerTool(
     "remotehands_cancel",
     {
       description: "Cancel a remote hands request that has not been executed yet.",
