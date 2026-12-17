@@ -77,7 +77,7 @@ export function registerDnsTools(server: McpServer, glesys: Glesys): void {
     "dns_edit_domain",
     {
       description:
-        "Edit a DNS zone's SOA settings. This is the only way to change the zone's default TTL.",
+        "Edit a DNS zone's SOA settings. Omitted fields keep their current values. This is the only way to change the zone's default TTL.",
       inputSchema: {
         domainname: domainnameSchema,
         ttl: ttlSchema.optional().describe("Default TTL for the zone in seconds"),
