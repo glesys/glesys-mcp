@@ -19,7 +19,7 @@ const domainnameSchema = z
   .describe("Domain name, e.g. example.com");
 
 const recordTypeSchema = z
-  .enum(["A", "AAAA", "ALIAS", "CAA", "CNAME", "MX", "NS", "PTR", "SRV", "TXT", "URL", "SOA"])
+  .enum(["A", "AAAA", "ALIAS", "CAA", "CNAME", "MX", "NS", "PTR", "SRV", "TXT", "URL", "SOA", "SSHFP"])
   .describe("Record type (uppercase)");
 
 const ttlSchema = z
@@ -152,7 +152,8 @@ export function registerDnsTools(server: McpServer, glesys: Glesys): void {
   server.registerTool(
     "dns_add_record",
     {
-      description: "Add a record to a DNS zone.",
+      description:
+        "Add a record to a DNS zone. SSHFP data is \"<algorithm> 2 <fingerprint>\": algorithm 1 (RSA), 3 (ECDSA), 4 (Ed25519) or 6 (Ed448), and the 64-character hex SHA-256 fingerprint.",
       inputSchema: {
         domainname: domainnameSchema,
         host: z
