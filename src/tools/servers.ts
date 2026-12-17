@@ -254,7 +254,6 @@ export function registerServerTools(server: McpServer, glesys: Glesys): void {
         disksize: z.number().optional().describe("Disk size in GB; can only grow"),
         memorysize: z.number().optional(),
         cpucores: z.number().optional(),
-        bandwidth: z.number().optional().describe("Deprecated, use networkadapter_edit instead"),
         hostname: z.string().max(60).optional(),
         description: z.string().max(100).optional(),
         backupschedules: z
